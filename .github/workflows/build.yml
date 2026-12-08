@@ -25,9 +25,8 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - name: Extract Source ZIP
-        run: |
-          unzip -o GRAVITY_RENTAL_POS_Source_100KB.zip
+      - name: Build APK
+        run: gradle --no-daemon :cashier:assembleDebug :tvagent:assembleDebug
 
       - name: Build APK Kasir
         run: gradle :cashier:assembleDebug
